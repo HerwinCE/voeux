@@ -260,6 +260,42 @@
   .sound.show{display:grid}
   .sound svg{width:21px;height:21px}
 
+  .screen{overflow-y:auto;overflow-x:hidden;justify-content:safe center}
+  @media (max-height:620px){
+    .moon{width:46px;top:calc(70px + env(safe-area-inset-top))}
+    .screen{padding-top:calc(96px + env(safe-area-inset-top))}
+    .kicker{font-size:19px}
+    .gift{width:86px;margin:4px auto 0}
+    h1{font-size:28px}
+    .when{font-size:14px}
+    .tags{margin-top:12px}
+    .tag{padding:12px 0 6px}
+    .tag b{font-size:26px}
+    .from{margin-top:10px}
+    .land{height:84px}
+    .bubble{top:-2%}
+  }
+  @media (max-height:500px){
+    .screen{padding:64px 16px 16px}
+    .land{height:56px}
+    .moon{width:40px;top:56px}
+    .kicker{font-size:17px}
+    .gift{display:none}
+    h1{font-size:26px}
+    .tags{margin-top:8px}
+    .from{margin-top:6px}
+    .letter{transform:none;width:min(440px,100%)}
+    .paper{padding:14px 18px 14px}
+    .paper p{font-size:22px;line-height:28px}
+    .line input{height:28px;font-size:26px}
+    .paper .btn{margin-top:8px;min-height:42px;padding:10px 20px}
+    #reveal{padding-top:58px}
+    .title h1{font-size:34px}
+    .name{font-size:42px}
+    .scene{width:min(134%,92vh)}
+    .card{max-height:92dvh;padding-top:22px}
+    .card p{margin-top:8px;font-size:16px}
+  }
   @media (max-height:720px){
     .gift{width:clamp(96px,26vw,130px)}
     .tags{margin-top:14px}
@@ -574,7 +610,7 @@ function drawGarland() {
   const path = $("gp"), L = path.getTotalLength();
   // boules
   for (const b of BAUBLES) {
-    const p = path.getPointAtLength(L * b.at), y2 = p.y + b.len * (W < 600 ? .7 : 1);
+    const p = path.getPointAtLength(L * b.at), y2 = p.y + b.len * (H < 520 ? .4 : H < 640 ? .5 : W < 600 ? .7 : 1);
     const r1 = rand(-5, -2).toFixed(1) + "deg", r2 = rand(2, 5).toFixed(1) + "deg";
     html += `<g class="bauble" style="--r1:${r1};--r2:${r2};transform-origin:${p.x}px ${p.y}px;animation-delay:-${rand(0, 4).toFixed(1)}s">
       <line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${y2 - 16}" stroke="#d8c08a" stroke-width="1"/>
