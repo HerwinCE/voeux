@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>✨ Une surprise t'attend pour 2027…</title>
+<meta name="description" content="Une surprise s'ouvre à minuit pile. De la part de Herwin.">
+<meta name="theme-color" content="#05060f">
+
+<!-- Aperçu WhatsApp / réseaux sociaux -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="✨ Une surprise t'attend pour 2027…">
+<meta property="og:description" content="Elle s'ouvre à minuit pile. Clique… et laisse la magie opérer. — Herwin">
+<meta property="og:image" content="https://herwince.github.io/voeux/bonne-annee/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://herwince.github.io/voeux/bonne-annee/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#05060f;
+    --gold-1:#fff6d5;
+    --gold-2:#f3d27a;
+    --gold-3:#d4a443;
+    --gold-4:#a87a22;
+    --rose:#ff7eb6;
+    --glass:rgba(255,255,255,.06);
+    --glass-b:rgba(255,236,180,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:#f6f1e4;overflow:hidden}
+  body{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* ---------- Fond : aurores dorées / violettes ---------- */
+  .aurora{position:fixed;inset:-60px;overflow:hidden;z-index:0;
+    background:radial-gradient(120% 80% at 50% 110%,#1a1238 0%,#0a0a1f 45%,var(--bg) 75%)}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+  .aurora i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;
+    background:radial-gradient(circle,#3b1f6e 0%,transparent 65%);animation:drift1 22s ease-in-out infinite alternate}
+  .aurora i:nth-child(2){width:60vmax;height:60vmax;right:-25vmax;top:10vh;
+    background:radial-gradient(circle,#6b4a12 0%,transparent 65%);animation:drift2 26s ease-in-out infinite alternate}
+  .aurora i:nth-child(3){width:55vmax;height:55vmax;left:15vw;bottom:-35vmax;
+    background:radial-gradient(circle,#123a5e 0%,transparent 65%);animation:drift3 30s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(18vw,14vh) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-16vw,-10vh) scale(.9)}}
+  @keyframes drift3{to{transform:translate(-10vw,-18vh) scale(1.2)}}
+
+  canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+  #sky{z-index:1}
+  #fw{z-index:2}
+  #confetti{z-index:5}
+
+  main{position:relative;z-index:3;height:100%;height:100dvh}
+  .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));
+    transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1), filter 1s ease}
+  .hidden{opacity:0;pointer-events:none;transform:scale(1.04);filter:blur(8px)}
+  .gone{display:none}
+
+  /* ---------- Texte doré ---------- */
+  .gold{
+    background:linear-gradient(100deg,var(--gold-4) 0%,var(--gold-2) 20%,var(--gold-1) 35%,var(--gold-3) 50%,var(--gold-2) 65%,var(--gold-1) 80%,var(--gold-4) 100%);
+    background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:-250% 0}}
+
+  .eyebrow{font-family:Montserrat,sans-serif;font-weight:500;letter-spacing:.42em;text-transform:uppercase;
+    font-size:clamp(10px,2.8vw,13px);color:var(--gold-2);opacity:.9}
+  .eyebrow::before,.eyebrow::after{content:"";display:inline-block;width:26px;height:1px;vertical-align:middle;
+    background:linear-gradient(90deg,transparent,var(--gold-2));margin:0 12px}
+  .eyebrow::after{background:linear-gradient(90deg,var(--gold-2),transparent)}
+
+  /* ---------- ÉCRAN 1 : attente ---------- */
+  .tease{position:relative;margin:18px 0 4px}
+  .tease .num{font-family:Cinzel,serif;font-weight:900;font-size:clamp(84px,27vw,210px);line-height:1;letter-spacing:.04em;
+    filter:blur(9px);opacity:.75;animation:breath 4s ease-in-out infinite}
+  @keyframes breath{50%{filter:blur(6px);opacity:.95}}
+  .tease .lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:clamp(54px,14vw,78px);height:clamp(54px,14vw,78px);border-radius:50%;
+    display:grid;place-items:center;background:rgba(10,10,25,.55);border:1px solid var(--glass-b);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 0 40px rgba(243,210,122,.25), inset 0 0 20px rgba(243,210,122,.1)}
+  .tease .lock svg{width:44%;height:44%}
+  .tease .lock::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(243,210,122,.35);
+    animation:ping 2.4s ease-out infinite}
+  @keyframes ping{from{transform:scale(.85);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+  .sub{font-style:italic;font-size:clamp(20px,5.4vw,28px);color:#efe6cf;margin-bottom:26px}
+
+  .countdown{display:flex;gap:clamp(8px,2.6vw,18px);justify-content:center}
+  .unit{width:clamp(66px,19vw,108px);padding:14px 0 10px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+    border:1px solid var(--glass-b);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.15);position:relative;overflow:hidden}
+  .unit::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.12) 50%,transparent 70%);
+    transform:translateX(-100%);animation:glint 5s ease-in-out infinite}
+  .unit:nth-child(2)::before{animation-delay:.4s}.unit:nth-child(3)::before{animation-delay:.8s}.unit:nth-child(4)::before{animation-delay:1.2s}
+  @keyframes glint{40%,100%{transform:translateX(100%)}}
+  .unit b{display:block;font-family:Cinzel,serif;font-weight:700;font-size:clamp(28px,8.4vw,50px);line-height:1.1;color:var(--gold-1);
+    text-shadow:0 0 18px rgba(243,210,122,.45)}
+  .unit b.tick{animation:tick .45s cubic-bezier(.2,.9,.3,1.3)}
+  @keyframes tick{from{transform:translateY(-40%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+  .unit span{font-family:Montserrat,sans-serif;font-size:clamp(9px,2.3vw,11px);letter-spacing:.25em;text-transform:uppercase;color:var(--gold-2);opacity:.8}
+
+  .hint{margin-top:26px;font-family:Montserrat,sans-serif;font-weight:300;font-size:clamp(11px,3vw,13px);letter-spacing:.06em;color:#cfc6b0;opacity:.8}
+  .from{margin-top:20px;font-size:clamp(17px,4.6vw,21px);font-style:italic;color:#d9d0bb}
+  .from em{font-family:"Great Vibes",cursive;font-style:normal;font-size:1.7em;margin-left:4px}
+
+  /* Carte du Gabon (écran d'attente) */
+  .gmap{position:absolute;left:50%;top:50%;width:min(100vw,72vh);transform:translate(-50%,-50%);z-index:-1;opacity:.3;pointer-events:none;overflow:visible}
+  .gmap .land{fill:url(#gfill);stroke:#d4a443;stroke-width:2.2;stroke-linejoin:round;
+    stroke-dasharray:var(--len,3000);stroke-dashoffset:var(--len,3000);animation:draw 7s .4s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .gmap .eq{stroke:rgba(243,210,122,.5);stroke-width:1.6;stroke-dasharray:6 9;animation:eq 3s linear infinite}
+  @keyframes eq{to{stroke-dashoffset:-30}}
+  .gmap text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:500;letter-spacing:.16em;fill:#f3d27a;opacity:.8}
+  .gmap .city{fill:#fff3c4}
+  .gmap .pulse{fill:none;stroke:#f3d27a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:gpulse 2.2s ease-out infinite}
+  @keyframes gpulse{from{transform:scale(.6);opacity:1}to{transform:scale(4);opacity:0}}
+
+  /* Couleurs du Gabon */
+  .flag{display:inline-block;width:34px;height:23px;border-radius:3px;margin-left:8px;vertical-align:middle;
+    background:linear-gradient(#009E60 33.3%,#FCD116 0 66.6%,#3A75C4 0);box-shadow:0 4px 14px rgba(0,0,0,.4);
+    transform-origin:left center;animation:wave 2.6s ease-in-out infinite}
+  @keyframes wave{50%{transform:perspective(80px) rotateY(-18deg) skewY(-4deg)}}
+  .mbolo{opacity:0;transform:translateY(-10px);transition:opacity 1.2s, transform 1.2s;margin-bottom:8px}
+  .mbolo.in{opacity:1;transform:none}
+
+  /* Dernières 10 secondes */
+  .final10{position:fixed;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .6s}
+  .final10.on{opacity:1;background:radial-gradient(circle,rgba(5,6,15,.35),rgba(5,6,15,.9))}
+  .final10 b{font-family:Cinzel,serif;font-weight:900;font-size:clamp(140px,48vw,340px);line-height:1}
+  .final10 b.pop{animation:pop10 1s cubic-bezier(.15,.85,.3,1) both}
+  @keyframes pop10{0%{transform:scale(2.4);opacity:0;filter:blur(20px)}30%{opacity:1;filter:none}100%{transform:scale(.85);opacity:.0}}
+
+  /* Cartes à rabat (flip) */
+  .flip{position:relative;height:1.15em;font-family:Cinzel,serif;font-weight:700;font-size:clamp(28px,8.4vw,50px);color:var(--gold-1);
+    perspective:260px;text-shadow:0 0 18px rgba(243,210,122,.45)}
+  .unit .flip span{font:inherit;letter-spacing:0;text-transform:none;color:inherit;opacity:1;position:absolute;inset:0;line-height:1.15em;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .flip .t,.flip .ft{clip-path:inset(0 0 50% 0)}
+  .flip .b,.flip .fb{clip-path:inset(50% 0 0 0)}
+  .flip .ft{transform-origin:50% 50%}
+  .flip .fb{transform-origin:50% 50%;transform:rotateX(90deg)}
+  .flip.go .ft{animation:ftop .32s ease-in forwards}
+  .flip.go .fb{animation:fbot .32s .3s ease-out forwards}
+  @keyframes ftop{to{transform:rotateX(-90deg);filter:brightness(.6)}}
+  @keyframes fbot{from{transform:rotateX(90deg);filter:brightness(1.6)}to{transform:rotateX(0)}}
+  .flip::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+
+  /* Onde de choc + secousse */
+  .shock{position:fixed;left:50%;top:50%;z-index:7;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border-radius:50%;pointer-events:none;
+    border:3px solid rgba(255,236,180,.9);box-shadow:0 0 40px rgba(243,210,122,.7),inset 0 0 40px rgba(243,210,122,.5);
+    animation:shock 1.3s cubic-bezier(.1,.7,.3,1) forwards}
+  @keyframes shock{from{transform:scale(.1);opacity:1}to{transform:scale(4.5);opacity:0;border-width:1px}}
+  body.quake main{animation:quake .5s}
+  @keyframes quake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,3px)}}
+
+  /* Parallaxe */
+  .aurora{transform:translate(calc(var(--px,0) * -26px),calc(var(--py,0) * -26px))}
+  #sky{transform:translate(calc(var(--px,0) * -10px),calc(var(--py,0) * -10px)) scale(1.03)}
+
+  /* Rayons de lumière derrière 2027 */
+  .year{position:relative}
+  .year::before{content:"";position:absolute;left:50%;top:50%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;z-index:-1;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(255,226,150,.16) 0 5deg,transparent 5deg 15deg);
+    -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 25%,transparent 60%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 25%,transparent 60%);
+    opacity:0;transform:scale(.6);transition:opacity 1.5s, transform 1.5s;animation:raysSpin 50s linear infinite}
+  .year.rolled::before{opacity:1;transform:scale(1)}
+  @keyframes raysSpin{to{rotate:360deg}}
+
+  /* Icône « Encore » : un feu d'artifice qui éclate */
+  .ico-fw{width:24px;height:24px;flex:none;overflow:visible;color:var(--gold-2);filter:drop-shadow(0 0 4px rgba(243,210,122,.7))}
+  .ico-fw .rays{transform-origin:12px 12px;animation:icoBurst 1.8s ease-out infinite}
+  .ico-fw .dots{transform-origin:12px 12px;animation:icoBurst 1.8s .25s ease-out infinite}
+  @keyframes icoBurst{0%{transform:scale(.55);opacity:.45}35%{opacity:1}100%{transform:scale(1.12);opacity:.45}}
+  .ico-fw .core{animation:icoCore 1.8s ease-out infinite}
+  @keyframes icoCore{0%,20%{r:3}40%,100%{r:1.6}}
+
+  /* Toast au champagne */
+  .toast{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;gap:0;pointer-events:none;opacity:0}
+  .toast.go{opacity:1}
+  .toast.out{opacity:0;transition:opacity .8s}
+  .flute{width:clamp(70px,21vw,110px);overflow:visible}
+  .toast.go .fl{animation:fluteL 1.1s cubic-bezier(.3,.9,.4,1.15) forwards}
+  .toast.go .fr{animation:fluteR 1.1s cubic-bezier(.3,.9,.4,1.15) forwards}
+  @keyframes fluteL{from{transform:translateX(-70vw) rotate(-35deg)}to{transform:translateX(10px) rotate(16deg)}}
+  @keyframes fluteR{from{transform:scaleX(-1) translateX(-70vw) rotate(-35deg)}to{transform:scaleX(-1) translateX(10px) rotate(16deg)}}
+  .flute .bub{animation:bub 1.6s linear infinite}
+  @keyframes bub{from{transform:translateY(0);opacity:0}20%{opacity:1}to{transform:translateY(-46px);opacity:0}}
+  .tchin{position:absolute;font-family:"Great Vibes",cursive;font-size:clamp(40px,12vw,64px);top:calc(50% - clamp(150px,42vw,220px));opacity:0}
+  .toast.go .tchin{animation:tchin 1.4s 1s ease-out forwards}
+  @keyframes tchin{0%{opacity:0;transform:scale(.6) translateY(10px)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-20px)}}
+
+  /* Halo doré du prénom une fois écrit */
+  .who.in.glow{animation:shine 6s linear infinite, nameGlow 3s ease-in-out infinite}
+  @keyframes nameGlow{50%{filter:drop-shadow(0 0 18px rgba(243,210,122,.55))}}
+
+  /* Curseur cierge magique (souris) */
+  #cur{position:fixed;left:0;top:0;z-index:20;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#fff 0 12%,rgba(255,236,170,.95) 22%,rgba(243,210,122,.35) 45%,transparent 70%);mix-blend-mode:screen;transition:opacity .3s}
+  @media (hover:hover) and (pointer:fine){ body.has-cur, body.has-cur *{cursor:none!important} }
+
+  #flash{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#fff8e2 0%,#f3d27a 40%,rgba(5,6,15,0) 75%)}
+  #flash.go{animation:flash 1.6s ease-out}
+  @keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+
+  /* ---------- ÉCRAN 2 : prénom ---------- */
+  .card{width:min(420px,100%);padding:38px 28px 30px;border-radius:28px;position:relative;
+    background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+    border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(243,210,122,.12), inset 0 1px 0 rgba(255,255,255,.18);
+    animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+    background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--gold-2) 80%,transparent 90%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    animation:spin 4s linear infinite}
+  @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  @keyframes spin{to{--a:360deg}}
+  @keyframes rise{from{transform:translateY(40px) scale(.96);opacity:0}}
+  .seal{width:68px;height:68px;margin:-72px auto 14px;border-radius:50%;display:grid;place-items:center;color:#3a2606;
+    background:radial-gradient(circle at 35% 30%,var(--gold-1),var(--gold-2) 40%,var(--gold-4));
+    box-shadow:0 8px 30px rgba(243,210,122,.5), inset 0 -4px 10px rgba(0,0,0,.25);animation:float 4s ease-in-out infinite}
+  .seal svg{width:58%;height:58%;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5))}
+  @keyframes float{50%{transform:translateY(-6px) rotate(8deg)}}
+  .card h2{font-family:Cinzel,serif;font-weight:700;font-size:clamp(26px,7vw,34px);letter-spacing:.04em;margin-bottom:10px}
+  .card p{font-size:clamp(18px,4.8vw,21px);color:#e6dcc4;line-height:1.35;margin-bottom:24px}
+  .field{position:relative}
+  .field input{width:100%;padding:17px 20px;border-radius:16px;font:500 18px Montserrat,sans-serif;color:#fff;text-align:center;
+    background:rgba(5,6,15,.55);border:1px solid rgba(243,210,122,.3);outline:none;transition:.3s}
+  .field input::placeholder{color:#8f8774;font-weight:300}
+  .field input:focus{border-color:var(--gold-2);box-shadow:0 0 0 4px rgba(243,210,122,.15),0 0 30px rgba(243,210,122,.2)}
+  .field.shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;width:100%;
+    padding:17px 22px;border:0;border-radius:16px;cursor:pointer;text-decoration:none;
+    font:600 15px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2c1d03;
+    background:linear-gradient(100deg,var(--gold-3),var(--gold-1) 45%,var(--gold-2) 60%,var(--gold-3));background-size:220% 100%;
+    box-shadow:0 10px 30px rgba(212,164,67,.4), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .2s, box-shadow .2s;animation:shine 4s linear infinite}
+  .btn:active{transform:scale(.97)}
+  .btn:hover{box-shadow:0 14px 40px rgba(212,164,67,.6), inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn.ghost{background:rgba(255,255,255,.06);color:var(--gold-1);border:1px solid var(--glass-b);box-shadow:none;animation:none;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+  /* ---------- ÉCRAN 3 : révélation ---------- */
+  #reveal{justify-content:center;gap:0}
+  .year{font-family:Cinzel,serif;font-weight:900;font-size:clamp(76px,24vw,190px);line-height:1;display:flex;
+    letter-spacing:.03em;transition:transform 1.2s cubic-bezier(.2,.8,.2,1), font-size 1.2s;
+    filter:drop-shadow(0 0 30px rgba(243,210,122,.35))}
+  .year > span{display:inline-block}
+  .roll{height:1em;overflow:hidden;display:inline-block}
+  .roll-inner{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+  .roll-inner span{height:1em;display:block}
+  .rolled .roll-inner{transform:translateY(-1em)}
+  .year.up{transform:scale(.62) translateY(-6%)}
+
+  .bonne{font-family:Cinzel,serif;font-weight:700;font-size:clamp(30px,9vw,62px);letter-spacing:.14em;text-transform:uppercase;
+    margin-top:-4px;white-space:nowrap}
+  .bonne span{display:inline-block;opacity:0;transform:translateY(30px) rotateX(70deg);filter:blur(6px)}
+  .bonne.in span{animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards, shine 6s linear infinite}
+  @keyframes letter{to{opacity:1;transform:none;filter:none}}
+
+  .who{font-family:"Great Vibes",cursive;font-size:clamp(54px,16vw,112px);line-height:1.15;margin:6px 0 4px;padding:0 .2em;
+    max-width:100%;overflow-wrap:anywhere;
+    clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.6,.1,.2,1)}
+  .who.in{clip-path:inset(0 -10% 0 -10%)}
+  .who-wrap{position:relative}
+  .who-wrap::after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,#009E60 22%,#FCD116 50%,#3A75C4 78%,transparent);transform:scaleX(0);transition:transform 1.4s .9s ease}
+  .who-wrap.in::after{transform:scaleX(1)}
+
+  .wish{max-width:520px;font-size:clamp(18px,4.9vw,23px);line-height:1.45;color:#efe6d0;margin-top:14px}
+  .wish span{display:block;opacity:0;transform:translateY(14px);transition:opacity 1s, transform 1s}
+  .wish.in span{opacity:1;transform:none}
+  .wish.in span:nth-child(2){transition-delay:.6s}
+  .wish.in span:nth-child(3){transition-delay:1.2s}
+
+  .sign{margin-top:18px;font-style:italic;font-size:clamp(16px,4.3vw,19px);color:#cfc5ad;opacity:0;transition:opacity 1.2s}
+  .sign em{display:block;font-family:"Great Vibes",cursive;font-style:normal;font-size:clamp(40px,11vw,58px);line-height:1.1;margin-top:2px}
+  .sign.in{opacity:1}
+
+  .actions{display:flex;gap:10px;width:min(440px,100%);margin-top:18px;opacity:0;transform:translateY(16px);transition:opacity 1s, transform 1s}
+  .actions.in{opacity:1;transform:none}
+  .actions .btn{margin-top:0;font-size:12px;padding:15px 12px;letter-spacing:.08em}
+  .wa{width:18px;height:18px;flex:none}
+
+  .sound{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-b);background:rgba(10,10,25,.5);color:var(--gold-1);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;display:none;place-items:center}
+  .sound.show{display:grid}
+  .sound svg{width:20px;height:20px}
+
+  @media (max-height:700px){
+    .who{font-size:clamp(44px,13vw,90px)}
+    .wish{font-size:17px;margin-top:8px}
+    .sign{margin-top:10px}
+    .year{font-size:clamp(64px,20vw,150px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .aurora i,.unit::before,.gold{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="sky"></canvas>
+<canvas id="fw"></canvas>
+<canvas id="confetti"></canvas>
+
+<main>
+  <!-- ÉCRAN 1 : compte à rebours -->
+  <section id="wait" class="screen">
+    <svg class="gmap" viewBox="-40 0 680 660" aria-hidden="true">
+      <defs>
+        <radialGradient id="gfill" cx="45%" cy="45%" r="65%">
+          <stop offset="0" stop-color="#f3d27a" stop-opacity=".16"/><stop offset="1" stop-color="#f3d27a" stop-opacity=".02"/>
+        </radialGradient>
+      </defs>
+      <line class="eq" x1="-30" x2="630" y1="245" y2="245"/>
+      <text x="630" y="234" text-anchor="end">ÉQUATEUR 0°</text>
+      <path class="land gpath"/>
+      <circle class="pulse" cx="85" cy="206" r="6"/>
+      <circle class="city" cx="85" cy="206" r="5"/>
+      <text x="102" y="196">LIBREVILLE</text>
+    </svg>
+    <p class="eyebrow">Une surprise t'attend</p>
+    <div class="tease">
+      <div class="num gold">2027</div>
+      <div class="lock" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2" fill="#f3d27a"/></svg>
+      </div>
+    </div>
+    <p class="sub">Elle s'ouvrira à minuit pile,<br>heure de Libreville ✨</p>
+    <div class="countdown" aria-live="polite">
+      <div class="unit"><div class="flip" id="d"><span class="t">00</span><span class="b">00</span><span class="ft">00</span><span class="fb">00</span></div><span>Jours</span></div>
+      <div class="unit"><div class="flip" id="h"><span class="t">00</span><span class="b">00</span><span class="ft">00</span><span class="fb">00</span></div><span>Heures</span></div>
+      <div class="unit"><div class="flip" id="m"><span class="t">00</span><span class="b">00</span><span class="ft">00</span><span class="fb">00</span></div><span>Min</span></div>
+      <div class="unit"><div class="flip" id="s"><span class="t">00</span><span class="b">00</span><span class="ft">00</span><span class="fb">00</span></div><span>Sec</span></div>
+    </div>
+    <p class="hint">🔒 Garde cette page ouverte… elle s'ouvrira toute seule.</p>
+    <p class="from">De la part de <em class="gold">Herwin</em></p>
+  </section>
+
+  <!-- ÉCRAN 2 : prénom -->
+  <section id="ask" class="screen hidden gone">
+    <div class="card">
+      <div class="seal"><svg viewBox="0 0 600 650" aria-hidden="true"><path class="gpath" fill="#3a2606"/></svg></div>
+      <h2 class="gold">C'est l'heure</h2>
+      <p>Avant d'ouvrir ta surprise…<br>dis-moi comment tu t'appelles.</p>
+      <form id="form" autocomplete="on" novalidate>
+        <div class="field" id="field">
+          <input id="name" name="name" type="text" maxlength="24" placeholder="Ton prénom ou pseudo" autocomplete="given-name" enterkeyhint="go">
+        </div>
+        <button class="btn" type="submit">Ouvrir ma surprise ✨</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 3 : révélation -->
+  <section id="reveal" class="screen hidden gone">
+    <p class="eyebrow mbolo" id="mbolo">Mbolo ✦ depuis Libreville</p>
+    <div class="year" id="year">
+      <span class="gold">2</span><span class="gold">0</span><span class="gold">2</span>
+      <span class="roll"><span class="roll-inner"><span class="gold">6</span><span class="gold">7</span></span></span>
+    </div>
+    <h1 class="bonne" id="bonne">Bonne Année</h1>
+    <div class="who-wrap" id="whoWrap"><div class="who gold" id="who"></div></div>
+    <p class="wish" id="wish">
+      <span>Que 2027 t'apporte la santé, la paix et l'amour,</span>
+      <span>la réussite dans tout ce que tu entreprends,</span>
+      <span>et des jours aussi lumineux que ce ciel ce soir. ✨</span>
+    </p>
+    <p class="sign" id="sign">Bonne et heureuse année !<br>Avec toute mon affection,<em><span class="gold">Herwin</span><span class="flag" aria-label="Drapeau du Gabon"></span></em></p>
+    <div class="actions" id="actions">
+      <a class="btn" id="share" target="_blank" rel="noopener">
+        <svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Partager la magie
+      </a>
+      <button class="btn ghost" id="again" type="button">
+        <svg class="ico-fw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <g class="rays"><path d="M12 1.5v3.2M12 19.3v3.2M1.5 12h3.2M19.3 12h3.2M4.6 4.6l2.3 2.3M17.1 17.1l2.3 2.3M4.6 19.4l2.3-2.3M17.1 6.9l2.3-2.3"/></g>
+          <g class="dots" fill="currentColor" stroke="none"><circle cx="12" cy="7.6" r="1"/><circle cx="12" cy="16.4" r="1"/><circle cx="7.6" cy="12" r="1"/><circle cx="16.4" cy="12" r="1"/></g>
+          <circle class="core" cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+        </svg>
+        Encore</button>
+    </div>
+  </section>
+</main>
+
+<div class="final10" id="final10"></div>
+<div id="flash"></div>
+<div id="cur"></div>
+<div class="toast" id="toast" aria-hidden="true">
+  <span class="tchin gold">Tchin !</span>
+  <svg class="flute fl" viewBox="0 0 60 160"><use href="#flute"/></svg>
+  <svg class="flute fr" viewBox="0 0 60 160"><use href="#flute"/></svg>
+</div>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="champ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset="1" stop-color="#e0a83a"/></linearGradient>
+    <g id="flute">
+      <path d="M17 30 L43 30 Q42 68 30 77 Q18 68 17 30Z" fill="url(#champ)" opacity=".92"/>
+      <circle class="bub" cx="26" cy="70" r="1.4" fill="#fff"/><circle class="bub" cx="32" cy="66" r="1.1" fill="#fff" style="animation-delay:-.6s"/>
+      <circle class="bub" cx="29" cy="72" r="1" fill="#fff" style="animation-delay:-1.1s"/>
+      <path d="M14 4 L46 4 Q46 70 30 80 Q14 70 14 4Z" fill="rgba(255,255,255,.07)" stroke="rgba(255,250,235,.85)" stroke-width="1.6"/>
+      <path d="M19 8 Q18 46 24 64" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M30 80 V142" stroke="rgba(255,250,235,.85)" stroke-width="2.4"/>
+      <ellipse cx="30" cy="145" rx="17" ry="4.5" fill="rgba(255,255,255,.1)" stroke="rgba(255,250,235,.85)" stroke-width="1.6"/>
+    </g>
+  </defs>
+</svg>
+<button class="sound" id="sound" type="button" aria-label="Couper le son">
+  <svg id="sOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg id="sOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<script>
+/* =====================================================================
+   RÉGLAGES — c'est ici qu'on change l'heure d'ouverture
+   Minuit du 1er janvier 2027, avec le décalage horaire du pays choisi.
+   Exemples : France/Belgique "+01:00" · Cameroun/Gabon/Congo/RDC-Kinshasa "+01:00"
+              Côte d'Ivoire/Sénégal/Togo/Mali "+00:00" · Bénin/Niger "+01:00"
+              Madagascar "+03:00" · Québec "-05:00" · Haïti "-05:00"
+   ===================================================================== */
+const DECALAGE = "+01:00";
+const SIGNATURE = "Herwin";
+let TARGET = new Date("2027-01-01T00:00:00" + DECALAGE).getTime();
+
+/* Modes d'aperçu (pour tester avant le jour J) :
+   ?apercu=minuit  → simule les 15 dernières secondes puis l'ouverture
+   ?apercu=ouvert  → ouvre directement la surprise                       */
+const P = new URLSearchParams(location.search);
+if (P.get("apercu") === "minuit") TARGET = Date.now() + 15000;
+if (P.get("apercu") === "ouvert") TARGET = Date.now() - 1000;
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+let W = 0, H = 0;
+
+/* ---------------- Canvas ---------------- */
+const cSky = $("sky"), cFw = $("fw"), cCf = $("confetti");
+const xSky = cSky.getContext("2d"), xFw = cFw.getContext("2d"), xCf = cCf.getContext("2d");
+function resize() {
+  W = innerWidth; H = innerHeight;
+  for (const c of [cSky, cFw, cCf]) {
+    c.width = W * DPR; c.height = H * DPR;
+    c.getContext("2d").setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  makeStars();
+}
+
+/* Étoiles + poussière d'or */
+let stars = [], dust = [];
+function makeStars() {
+  const n = Math.round((W * H) / 5200);
+  stars = Array.from({ length: n }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() < .9 ? rand(.3, 1.1) : rand(1.2, 1.8),
+    p: Math.random() * 6.28, s: rand(.6, 2.2)
+  }));
+  dust = Array.from({ length: Math.round(n / 4) }, () => newDust(true));
+}
+function newDust(any) {
+  return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: rand(.6, 2.2),
+    vy: rand(.12, .45), vx: rand(-.12, .12), a: rand(.25, .8), p: Math.random() * 6.28 };
+}
+function drawSky(t) {
+  xSky.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    const a = .35 + .65 * (0.5 + 0.5 * Math.sin(t / 1000 * s.s + s.p));
+    xSky.globalAlpha = a; xSky.fillStyle = "#fff";
+    xSky.beginPath(); xSky.arc(s.x, s.y, s.r, 0, 6.28); xSky.fill();
+  }
+  for (const d of dust) {
+    d.y -= d.vy; d.x += d.vx + Math.sin(t / 1500 + d.p) * .15;
+    if (d.y < -10) Object.assign(d, newDust(false));
+    xSky.globalAlpha = d.a * (0.6 + 0.4 * Math.sin(t / 700 + d.p));
+    const g = xSky.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
+    g.addColorStop(0, "rgba(255,230,160,1)"); g.addColorStop(1, "rgba(255,200,90,0)");
+    xSky.fillStyle = g; xSky.beginPath(); xSky.arc(d.x, d.y, d.r * 4, 0, 6.28); xSky.fill();
+  }
+  xSky.globalAlpha = 1;
+}
+
+/* ---------------- Le Gabon ---------------- */
+// Contour du Gabon (longitude, latitude)
+const GABON = [[11.276,2.261],[11.752,2.327],[12.359,2.193],[12.951,2.322],[13.076,2.267],[13.003,1.831],[13.283,1.314],
+  [14.027,1.396],[14.276,1.197],[13.843,0.039],[14.316,-0.553],[14.425,-1.333],[14.299,-1.998],[13.992,-2.471],[13.110,-2.429],
+  [12.575,-1.949],[12.496,-2.392],[11.821,-2.514],[11.478,-2.766],[11.855,-3.427],[11.094,-3.979],[10.066,-2.969],[9.405,-2.144],
+  [8.798,-1.111],[8.830,-0.779],[9.048,-0.459],[9.291,0.269],[9.493,1.010],[9.830,1.068],[11.285,1.058]];
+const G = GABON.map(([lo, la]) => [(lo - 8.6) * 100, (2.45 - la) * 100]);   // 0..590 × 0..645
+const LIBREVILLE = [(9.45 - 8.6) * 100, (2.45 - 0.39) * 100];
+const gPath = "M" + G.map(p => p.map(v => v.toFixed(1)).join(" ")).join("L") + "Z";
+document.querySelectorAll(".gpath").forEach(el => el.setAttribute("d", gPath));
+{ const land = document.querySelector(".gmap .land"); if (land) land.style.setProperty("--len", Math.ceil(land.getTotalLength())); }
+
+function inGabon(x, y) {
+  let ins = false;
+  for (let i = 0, j = G.length - 1; i < G.length; j = i++) {
+    const [xi, yi] = G[i], [xj, yj] = G[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins;
+  }
+  return ins;
+}
+function gabonOutline(n) {
+  const seg = G.map((p, i) => { const q = G[(i + 1) % G.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); });
+  const total = seg.reduce((a, b) => a + b, 0), out = [];
+  for (let k = 0; k < n; k++) {
+    let d = (k / n) * total, i = 0;
+    while (d > seg[i]) d -= seg[i++];
+    const p = G[i], q = G[(i + 1) % G.length], t = d / seg[i];
+    out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, true]);
+  }
+  return out;
+}
+const FLAG = ["#00b86b", "#FCD116", "#4a86d8"];
+// Feu d'artifice spécial : les étincelles dessinent la carte du Gabon aux couleurs du drapeau
+function gabonFirework(cx, cy, size) {
+  const s = size / 645, pts = gabonOutline(reduce ? 90 : 170);
+  let tries = 0, inner = reduce ? 120 : 330;
+  while (inner > 0 && tries++ < 5000) {
+    const x = Math.random() * 590, y = Math.random() * 645;
+    if (inGabon(x, y)) { pts.push([x, y, false]); inner--; }
+  }
+  for (const [x, y, edge] of pts) {
+    const a = Math.random() * 6.28, v = rand(2, 9);
+    sparks.push({ x: cx, y: cy, px: cx, py: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      tx: cx + (x - 295) * s, ty: cy + (y - 322) * s, form: true, age: -rand(0, 10),
+      hold: rand(200, 230), life: 1, decay: 0, drag: .96, g: 0,
+      c: edge ? "#fff3c4" : FLAG[Math.min(2, Math.floor(y / 215))], w: edge ? 1.7 : rand(1.3, 2.1) });
+  }
+  // Libreville : une étoile qui pulse
+  sparks.push({ x: cx, y: cy, px: cx, py: cy, vx: 0, vy: 0, tx: cx + (LIBREVILLE[0] - 295) * s, ty: cy + (LIBREVILLE[1] - 322) * s,
+    form: true, star: true, age: 0, hold: 230, life: 1, decay: 0, drag: .96, g: 0, c: "#ffffff", w: 4 });
+  sparks.push({ x: cx, y: cy, vx: 0, vy: 0, px: cx, py: cy, life: 1, decay: .05, drag: 1, g: 0, c: "#fff", w: 0, glow: size * .5 });
+  sfx.boom(); setTimeout(() => sfx.boom(), 180);
+}
+
+/* ---------------- Feux d'artifice ---------------- */
+const PALETTES = [
+  ["#c9ffe6", "#00c878", "#009E60"],         // vert Gabon
+  ["#fff6c0", "#FCD116", "#e8b800"],         // jaune Gabon
+  ["#d6e6ff", "#5a95e6", "#3A75C4"],         // bleu Gabon
+  ["#fff3c4", "#f3d27a", "#d4a443"],         // or
+  ["#ffd6e8", "#ff7eb6", "#ff4d8d"],         // rose
+  ["#d9f1ff", "#7cc8ff", "#3d8bff"],         // bleu
+  ["#e9dcff", "#b58cff", "#7b4dff"],         // violet
+  ["#ffffff", "#fff3c4", "#f3d27a"],         // champagne
+  ["#d6ffe9", "#5effb1", "#1fd68a"]          // émeraude
+];
+let rockets = [], sparks = [], intensity = 0; // 0 = aucun, 1 = léger, 2 = fête
+const GRAV = .045;
+
+function launch(x, ty, kind) {
+  x = x ?? rand(W * .15, W * .85);
+  ty = ty ?? rand(H * .12, H * .42);
+  const vy = -Math.sqrt(2 * .09 * (H - ty));
+  rockets.push({ x, y: H + 5, vx: rand(-.6, .6), vy, kind: kind || pickKind(),
+    pal: PALETTES[(Math.random() * PALETTES.length) | 0] });
+  sfx.whistle();
+}
+function pickKind() { const r = Math.random(); return r < .38 ? "sphere" : r < .56 ? "willow" : r < .72 ? "ring" : r < .86 ? "flag" : "heart"; }
+
+function explode(r) {
+  const big = Math.min(W, H) / 380;
+  const n = reduce ? 50 : r.kind === "willow" ? 110 : 130;
+  const sp = rand(3.2, 4.6) * Math.max(.75, big);
+  const tilt = rand(0, 6.28);
+  for (let i = 0; i < n; i++) {
+    let vx, vy, a = (i / n) * 6.28;
+    if (r.kind === "ring") { vx = Math.cos(a) * sp; vy = Math.sin(a) * sp * .45;
+      [vx, vy] = [vx * Math.cos(tilt) - vy * Math.sin(tilt), vx * Math.sin(tilt) + vy * Math.cos(tilt)]; }
+    else if (r.kind === "heart") { const hx = 16 * Math.sin(a) ** 3, hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+      vx = hx / 16 * sp * .85; vy = hy / 16 * sp * .85; }
+    else { const s = sp * Math.sqrt(Math.random()) * (r.kind === "willow" ? .85 : 1); a = Math.random() * 6.28;
+      vx = Math.cos(a) * s; vy = Math.sin(a) * s; }
+    const willow = r.kind === "willow";
+    if (r.kind === "flag") r.pal = [FLAG[Math.min(2, Math.floor((Math.sin(a) + 1) * 1.5))]]; // bandes du drapeau
+    sparks.push({ x: r.x, y: r.y, vx, vy, px: r.x, py: r.y,
+      life: 1, decay: willow ? rand(.006, .009) : rand(.011, .018),
+      drag: willow ? .975 : .965, g: willow ? .028 : GRAV,
+      c: willow ? "#f3d27a" : r.pal[(Math.random() * r.pal.length) | 0], w: willow ? 1.4 : rand(1.4, 2.4),
+      flick: Math.random() < .35, glit: !willow && Math.random() < .3 });
+  }
+  // flash central
+  sparks.push({ x: r.x, y: r.y, vx: 0, vy: 0, px: r.x, py: r.y, life: 1, decay: .08, drag: 1, g: 0, c: "#fff", w: 0, glow: 60 * big });
+  sfx.boom();
+}
+
+function drawFw() {
+  // traînées : on efface doucement en gardant la transparence
+  xFw.globalCompositeOperation = "destination-out";
+  xFw.fillStyle = "rgba(0,0,0,.2)"; xFw.fillRect(0, 0, W, H);
+  xFw.globalCompositeOperation = "lighter";
+
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    const ox = r.x, oy = r.y;
+    r.x += r.vx; r.y += r.vy; r.vy += .09;
+    xFw.strokeStyle = "rgba(255,225,160,.9)"; xFw.lineWidth = 2; xFw.lineCap = "round";
+    xFw.beginPath(); xFw.moveTo(ox, oy); xFw.lineTo(r.x, r.y); xFw.stroke();
+    if (Math.random() < .6) sparks.push({ x: r.x, y: r.y, vx: rand(-.4, .4), vy: rand(.5, 1.2), px: r.x, py: r.y,
+      life: .7, decay: .04, drag: .95, g: .02, c: "#ffcf7a", w: 1.2 });
+    if (r.vy >= -.6) { explode(r); rockets.splice(i, 1); }
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.px = p.x; p.py = p.y;
+    if (p.form) {                       // étincelle qui rejoint sa place sur la carte
+      p.age++;
+      if (p.age < 22) { p.vx *= p.drag; p.vy *= p.drag; p.x += p.vx; p.y += p.vy; }
+      else { p.x += (p.tx - p.x) * .085; p.y += (p.ty - p.y) * .085; }
+      if (p.age > p.hold) { p.form = false; p.vx = rand(-.3, .3); p.vy = rand(0, .6); p.g = .025; p.drag = .98; p.decay = rand(.012, .02); }
+      const tw = p.star ? 2.2 + Math.sin(p.age / 5) * 1.6 : p.w * (Math.random() < .08 ? 1.8 : 1);
+      xFw.globalAlpha = .95; xFw.fillStyle = p.c;
+      xFw.beginPath(); xFw.arc(p.x, p.y, tw, 0, 6.28); xFw.fill();
+      if (p.star) { const g = xFw.createRadialGradient(p.x, p.y, 0, p.x, p.y, 16);
+        g.addColorStop(0, "rgba(255,255,255,.18)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        xFw.fillStyle = g; xFw.fillRect(p.x - 16, p.y - 16, 32, 32); }
+      continue;
+    }
+    p.vx *= p.drag; p.vy = p.vy * p.drag + p.g;
+    p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    if (p.glow) {
+      const g = xFw.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.glow);
+      g.addColorStop(0, `rgba(255,245,215,${p.life * .8})`); g.addColorStop(1, "rgba(255,200,100,0)");
+      xFw.fillStyle = g; xFw.fillRect(p.x - p.glow, p.y - p.glow, p.glow * 2, p.glow * 2); continue;
+    }
+    if (p.flick && Math.random() < .3) continue;
+    if (p.glit && p.life < .45) { if (Math.random() < .5) continue; xFw.globalAlpha = 1; xFw.fillStyle = "#fffbe8";
+      xFw.fillRect(p.x - 1.2, p.y - 1.2, 2.4, 2.4); continue; }
+    xFw.globalAlpha = Math.min(1, p.life * 1.4);
+    xFw.strokeStyle = p.c; xFw.lineWidth = p.w; xFw.lineCap = "round";
+    xFw.beginPath(); xFw.moveTo(p.px, p.py); xFw.lineTo(p.x, p.y); xFw.stroke();
+  }
+  xFw.globalAlpha = 1; xFw.globalCompositeOperation = "source-over";
+}
+
+let nextShot = 0;
+function autoFire(t) {
+  if (!intensity || t < nextShot) return;
+  if (intensity === 1) { launch(); nextShot = t + rand(3500, 7000); }
+  else { launch(); if (Math.random() < .35) setTimeout(() => launch(), 180); nextShot = t + rand(650, 1500); }
+}
+function salvo(n = 6) {
+  for (let i = 0; i < n; i++) setTimeout(() => launch(W * (.12 + .76 * (i + .5) / n) + rand(-30, 30), rand(H * .1, H * .38)), i * 140);
+}
+
+/* ---------------- Confettis ---------------- */
+let confetti = [];
+const CF_COLORS = ["#f3d27a", "#fff3c4", "#d4a443", "#009E60", "#FCD116", "#3A75C4", "#ffffff"];
+function confettiBurst(n = 160) {
+  if (reduce) n = 50;
+  for (let i = 0; i < n; i++) {
+    const fromLeft = i % 2 === 0;
+    confetti.push({ x: fromLeft ? -10 : W + 10, y: H * rand(.55, .9),
+      vx: (fromLeft ? 1 : -1) * rand(4, 11), vy: rand(-15, -7),
+      w: rand(6, 11), h: rand(3, 6), r: rand(0, 6.28), vr: rand(-.25, .25), t: rand(0, 6.28),
+      c: CF_COLORS[(Math.random() * CF_COLORS.length) | 0], life: 1 });
+  }
+}
+function drawConfetti() {
+  xCf.clearRect(0, 0, W, H);
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    const c = confetti[i];
+    c.vx *= .985; c.vy = c.vy * .985 + .22; c.x += c.vx + Math.sin(c.t) * .6; c.y += c.vy; c.r += c.vr; c.t += .08;
+    if (c.y > H + 30) { confetti.splice(i, 1); continue; }
+    xCf.save(); xCf.translate(c.x, c.y); xCf.rotate(c.r);
+    xCf.scale(1, Math.cos(c.t * 1.6));
+    xCf.fillStyle = c.c; xCf.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+    xCf.restore();
+  }
+}
+
+/* ---------------- Son (synthétisé, aucun fichier) ---------------- */
+const sfx = (() => {
+  let ctx = null, master = null, on = true;
+  function init() {
+    if (ctx) return;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = .5; master.connect(ctx.destination); } catch (e) {}
+  }
+  function noise(dur) {
+    const b = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+    const s = ctx.createBufferSource(); s.buffer = b; return s;
+  }
+  return {
+    init,
+    get on() { return on; },
+    toggle() { on = !on; if (master) master.gain.value = on ? .5 : 0; return on; },
+    boom() {
+      if (!ctx || !on) return;
+      const t = ctx.currentTime, s = noise(1.2), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = "lowpass"; f.frequency.setValueAtTime(rand(900, 1600), t); f.frequency.exponentialRampToValueAtTime(120, t + 1);
+      g.gain.setValueAtTime(rand(.25, .45), t); g.gain.exponentialRampToValueAtTime(.001, t + 1.2);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t);
+      // crépitement
+      const c = noise(.9), hf = ctx.createBiquadFilter(), cg = ctx.createGain();
+      hf.type = "highpass"; hf.frequency.value = 3000; cg.gain.setValueAtTime(0, t); cg.gain.linearRampToValueAtTime(.08, t + .25); cg.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+      c.connect(hf); hf.connect(cg); cg.connect(master); c.start(t + .15);
+    },
+    whistle() {
+      if (!ctx || !on || Math.random() < .5) return;
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(rand(700, 900), t); o.frequency.exponentialRampToValueAtTime(rand(1800, 2400), t + 1);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.03, t + .1); g.gain.linearRampToValueAtTime(0, t + 1);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 1.05);
+    },
+    chime() {
+      if (!ctx || !on) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+      notes.forEach((fq, i) => {
+        const t = ctx.currentTime + i * .13, o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o2.type = "triangle"; o.frequency.value = fq; o2.frequency.value = fq * 2;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + 2.4);
+        o.connect(g); o2.connect(g); g.connect(master); o.start(t); o2.start(t); o.stop(t + 2.5); o2.stop(t + 2.5);
+      });
+    },
+    tchin() {
+      if (!ctx || !on) return;
+      [2093, 2637, 3136].forEach((f, i) => { const t = ctx.currentTime + i * .01, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + 1.5); });
+    },
+    tick() {
+      if (!ctx || !on) return;
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .25);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + .3);
+    }
+  };
+})();
+// active le son au premier toucher (exigence des navigateurs mobiles)
+addEventListener("pointerdown", () => sfx.init(), { once: true });
+
+$("sound").addEventListener("click", () => {
+  const on = sfx.toggle();
+  $("sOn").style.display = on ? "" : "none"; $("sOff").style.display = on ? "none" : "";
+  $("sound").setAttribute("aria-label", on ? "Couper le son" : "Activer le son");
+});
+
+/* ---------------- Boucle d'animation ---------------- */
+let writing = null, px = 0, py = 0, tpx = 0, tpy = 0, lastP = null;
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+if (fine) document.body.classList.add("has-cur");
+function sparkler(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * 6.28, v = rand(.6, 3.4);
+    sparks.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(.5, .9), decay: rand(.03, .06), drag: .93, g: .06,
+      c: Math.random() < .35 ? "#ffffff" : Math.random() < .5 ? "#fff1b8" : "#f3c25a", w: rand(.9, 1.7) });
+  }
+}
+addEventListener("pointermove", e => {
+  tpx = e.clientX / W - .5; tpy = e.clientY / H - .5;
+  if (reduce) return;
+  const d = lastP ? Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y) : 0;
+  lastP = { x: e.clientX, y: e.clientY };
+  if (e.pointerType !== "mouse" && e.buttons === 0) return;
+  sparkler(e.clientX, e.clientY, Math.min(10, 2 + d / 6));
+  if (fine) { const c = $("cur"); c.style.opacity = 1; c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }
+}, { passive: true });
+addEventListener("pointerdown", e => { if (!reduce && !e.target.closest("input")) sparkler(e.clientX, e.clientY, 22); }, { passive: true });
+document.addEventListener("mouseleave", () => { $("cur").style.opacity = 0; });
+addEventListener("deviceorientation", e => { if (e.gamma == null) return; tpx = Math.max(-1, Math.min(1, e.gamma / 30)) * .5; tpy = Math.max(-1, Math.min(1, (e.beta - 40) / 30)) * .5; });
+function loop(t) {
+  px += (tpx - px) * .05; py += (tpy - py) * .05;
+  document.documentElement.style.setProperty("--px", px.toFixed(3)); document.documentElement.style.setProperty("--py", py.toFixed(3));
+  if (writing) {
+    const k = (t - writing.t0) / 2200, r = writing.r;
+    if (k > 1) writing = null;
+    else for (let i = 0; i < 4; i++) {
+      const x = r.left + r.width * Math.min(1, k * 1.1), y = rand(r.top + r.height * .2, r.bottom - r.height * .15);
+      sparks.push({ x, y, px: x, py: y, vx: rand(-1.5, 1.5), vy: rand(-2, .5), life: 1, decay: rand(.02, .035), drag: .96, g: .05,
+        c: Math.random() < .5 ? "#fff3c4" : "#f3d27a", w: rand(1.2, 2.2) });
+    }
+  }
+  drawSky(t); autoFire(t); drawFw(); drawConfetti();
+  requestAnimationFrame(loop);
+}
+
+/* ---------------- Écrans ---------------- */
+function show(id) {
+  for (const s of ["wait", "ask", "reveal"]) {
+    const el = $(s);
+    if (s === id) { el.classList.remove("gone"); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("hidden"))); }
+    else if (!el.classList.contains("gone")) { el.classList.add("hidden"); setTimeout(() => el.classList.add("gone"), 1000); }
+  }
+}
+
+/* ÉCRAN 1 : compte à rebours */
+const pad = n => String(n).padStart(2, "0");
+const last = {};
+function setUnit(id, v) {
+  const old = last[id]; if (old === v) return; last[id] = v;
+  const el = $(id), [t, b, ft, fb] = el.children;
+  if (old === undefined || reduce) { t.textContent = b.textContent = ft.textContent = fb.textContent = v; return; }
+  t.textContent = v; b.textContent = old; ft.textContent = old; fb.textContent = v;
+  el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+  clearTimeout(el._t); el._t = setTimeout(() => { b.textContent = v; ft.textContent = v; el.classList.remove("go"); }, 650);
+}
+function shockwave() {
+  const d = document.createElement("div"); d.className = "shock"; document.body.append(d); setTimeout(() => d.remove(), 1400);
+  document.body.classList.remove("quake"); void document.body.offsetWidth; document.body.classList.add("quake");
+}
+let state = "", finalShown = -1;
+function tick() {
+  const diff = TARGET - Date.now();
+  if (diff <= 0) { if (state === "wait") midnight(); else if (!state) toAsk(false); return; }
+  if (!state) { state = "wait"; intensity = 1; show("wait"); }
+  const s = Math.floor(diff / 1000);
+  setUnit("d", pad(Math.floor(s / 86400))); setUnit("h", pad(Math.floor(s / 3600) % 24));
+  setUnit("m", pad(Math.floor(s / 60) % 60)); setUnit("s", pad(s % 60));
+  // 10 dernières secondes : énorme chiffre au centre
+  const sec = Math.ceil(diff / 1000);
+  if (sec <= 10 && sec !== finalShown) {
+    finalShown = sec;
+    const f = $("final10"); f.classList.add("on");
+    f.innerHTML = `<b class="gold pop">${sec}</b>`;
+    $("wait").style.opacity = ".15"; sfx.tick();
+  }
+}
+function midnight() {
+  state = "midnight";
+  $("final10").classList.remove("on"); $("final10").innerHTML = "";
+  $("flash").classList.add("go"); shockwave();
+  salvo(8); confettiBurst(200); intensity = 2;
+  setTimeout(() => toAsk(true), 700);
+}
+
+/* ÉCRAN 2 : prénom */
+function toAsk(fromMidnight) {
+  state = "ask"; if (!fromMidnight) intensity = 1;
+  $("wait").style.opacity = "";
+  show("ask");
+  try { const saved = localStorage.getItem("ba27-nom"); if (saved) $("name").value = saved; } catch (e) {}
+}
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  sfx.init();
+  let n = $("name").value.replace(/\s+/g, " ").trim();
+  if (!n) { const f = $("field"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); $("name").focus(); return; }
+  n = n.charAt(0).toUpperCase() + n.slice(1);
+  try { localStorage.setItem("ba27-nom", n); } catch (e) {}
+  $("name").blur();
+  toast(() => reveal(n));
+});
+function toast(done) {
+  const t = $("toast");
+  $("ask").classList.add("hidden");
+  t.classList.remove("out"); t.classList.add("go");
+  setTimeout(() => {                         // les verres se touchent
+    sfx.tchin();
+    const r = t.querySelector(".fl").getBoundingClientRect();
+    const x = W / 2, y = r.top + r.height * .06;
+    for (let i = 0; i < 60; i++) { const a = Math.random() * 6.28, v = rand(1, 5);
+      sparks.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, decay: rand(.015, .03), drag: .95, g: .05,
+        c: Math.random() < .5 ? "#fff6d5" : "#f3d27a", w: rand(1.2, 2.2) }); }
+  }, 1000);
+  setTimeout(() => { t.classList.add("out"); done(); }, 2100);
+  setTimeout(() => t.classList.remove("go", "out"), 3000);
+}
+
+/* ÉCRAN 3 : la révélation */
+function reveal(name) {
+  state = "reveal";
+  $("who").textContent = name;
+  document.title = `🎆 Bonne année 2027, ${name} !`;
+  // lettres de "Bonne Année"
+  const b = $("bonne");
+  b.innerHTML = [..."Bonne Année"].map((ch, i) =>
+    ch === " " ? "<span>&nbsp;</span>" : `<span class="gold" style="animation-delay:${i * 70}ms">${ch}</span>`).join("");
+  show("reveal");
+  $("sound").classList.add("show");
+  intensity = 2;
+
+  const T = (ms, fn) => setTimeout(fn, ms);
+  T(900,  () => { $("year").classList.add("rolled"); });          // 2026 → 2027
+  T(1900, () => { $("flash").classList.remove("go"); void $("flash").offsetWidth; $("flash").classList.add("go");
+                  salvo(7); confettiBurst(180); sfx.chime(); shockwave(); });
+  T(2700, () => { $("year").classList.add("up"); $("mbolo").classList.add("in");
+                  gabonFirework(W / 2, H * .58, Math.min(W * .78, H * .4)); });          // la surprise : le Gabon en feu d'artifice
+  T(6300, () => { b.classList.add("in"); });
+  T(7300, () => { $("who").classList.add("in"); $("whoWrap").classList.add("in"); launch(W / 2, H * .22, "heart");
+                  writing = { t0: performance.now(), r: $("who").getBoundingClientRect() }; });
+  T(9800, () => { $("who").classList.add("glow"); });
+  T(8800, () => { $("wish").classList.add("in"); });
+  T(11000, () => { $("sign").classList.add("in"); });
+  T(11800, () => { $("actions").classList.add("in"); });
+}
+
+/* Partage WhatsApp */
+const url = location.origin + location.pathname;
+$("share").href = "https://wa.me/?text=" + encodeURIComponent(
+  "✨ J'ai une petite surprise pour toi pour 2027… 🇬🇦 Ouvre-la ici 🎆 " + url);
+$("again").addEventListener("click", () => { sfx.init(); salvo(6); confettiBurst(140);
+  setTimeout(() => gabonFirework(W / 2, H * .4, Math.min(W * .7, H * .38)), 900); });
+// toucher l'écran de la révélation = un feu d'artifice à l'endroit touché
+$("reveal").addEventListener("pointerdown", e => {
+  if (state !== "reveal" || e.target.closest("a,button")) return;
+  launch(e.clientX, Math.max(H * .1, e.clientY - 40));
+});
+
+/* ---------------- Démarrage ---------------- */
+addEventListener("resize", resize);
+resize();
+tick();
+setInterval(tick, 200);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
