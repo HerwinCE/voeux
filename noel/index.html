@@ -161,6 +161,7 @@
   .prize .btn{margin-top:22px}
 
   @media (max-height:560px){.pcard{width:min(130px,34vh)}.rar{margin-top:10px}.pname{font-size:24px;margin-top:6px}.prize .btn{margin-top:12px}.lot-t{margin-bottom:8px}.prays{top:70px}}
+  .privacy{margin:10px 0 0;font:italic 12px Fraunces,serif;color:#8a7766;text-align:center}
   .mygift{display:flex;align-items:center;gap:12px;margin:16px auto 0;padding:10px 14px;border:2px dashed var(--rc,#c8102e);border-radius:14px;text-align:left;max-width:360px}
   .mygift .ico{flex:none;width:44px;height:44px;color:var(--rc)}
   .mygift .ico svg{width:100%;height:100%}
@@ -584,6 +585,7 @@
         <div class="line" id="line"><p>je m'appelle</p><input id="name" maxlength="22" autocomplete="given-name" placeholder="ton prénom" enterkeyhint="send" aria-label="Ton prénom ou pseudo"></div>
         <p>et j'ai été très sage<br>cette année&nbsp;!</p>
         <button class="btn" type="submit">Envoyer ma lettre</button>
+        <p class="privacy">Herwin verra ton prénom et le cadeau que tu ouvres.</p>
       </div>
     </form>
   </section>
@@ -1245,6 +1247,15 @@ function pickGift() {
 }
 let GIFT = null;
 try { const g = JSON.parse(localStorage.getItem("noel-cadeau") || "null"); GIFT = GIFTS.find(x => g && x.n === g) || null; } catch (e) {}
+/* Prévenir Herwin (notification ntfy, une seule fois par personne) */
+const SUIVI = "herwin-noel-490c9791204a206e";
+function signaler(g) {
+  try { if (localStorage.getItem("noel-signale")) return; } catch (e) {}
+  fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({
+    topic: SUIVI, title: "🎁 Cadeau ouvert", tags: ["christmas_tree"],
+    message: `${NAME} a ouvert son cadeau : ${g.n}`
+  }) }).then(r => { if (r.ok) try { localStorage.setItem("noel-signale", "1"); } catch (e) {} }).catch(() => {});
+}
 const lower = n => /^[A-ZÀ-Ý][a-zà-ÿ']/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
 function itemHTML(g) { return `<div class="it" style="--rc:${RAR[g.r].c}">${icon(g.i)}<span>${g.n.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></div>`; }
 
@@ -1271,6 +1282,7 @@ function openLot() {
     lot.classList.add("done");
     sfx.win(GIFT.r === "leg"); burst(W / 2, H * .42, GIFT.r === "leg" ? 260 : 170);
     if (GIFT.r === "leg") T(500, () => burst(W * .25, H * .5, 120)), T(800, () => burst(W * .75, H * .5, 120));
+    signaler(GIFT);
     voice.say(`Félicitations ${NAME} ! Le Père Noël t'offre ${lower(GIFT.n)} !`);
   }, 350);
 }
