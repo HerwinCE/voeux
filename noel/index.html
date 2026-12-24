@@ -158,9 +158,19 @@
   .rar{margin-top:20px;display:inline-block;font:700 14px Fraunces,serif;color:#1b1208;background:var(--rc);padding:5px 14px;border-radius:999px}
   .pname{font-weight:900;font-size:clamp(26px,7.4vw,38px);line-height:1.08;margin-top:10px;color:var(--cream);max-width:440px}
   .pnote{font-size:14px;color:#cfdde2;margin-top:8px;font-style:italic}
-  .prize .btn{margin-top:22px}
+  .pacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .pacts .btn{margin:0}
+  .card .perso{display:none;font-size:23px;font-family:Caveat,cursive;font-weight:700;line-height:1.25;color:var(--red);margin:14px auto 0;max-width:380px}
+  .card.special .perso{display:block}
+  .lot.special .prays{background:repeating-conic-gradient(from 0deg,#ffd27a 0 7deg,transparent 7deg 20deg);opacity:.5}
+  .lot.special .pcard{border-color:#f1c04f;color:#e8304f;box-shadow:0 0 60px #ffb3c4,0 0 120px rgba(241,192,79,.5),0 20px 40px rgba(0,0,0,.45)}
+  .lot.special .rar{background:linear-gradient(90deg,#f1c04f,#ff8fa8);}
+  .lot.special .pnote{color:#ffe6ec;font-size:16px}
+  .mygift.spec{border-style:solid;border-color:#f1c04f;background:linear-gradient(135deg,#fff7e6,#ffeef2)}
+  .mygift.spec::after{content:"♥ Unique";white-space:nowrap;flex:none;margin-left:auto;align-self:flex-start;font:700 11px Fraunces,serif;color:#fff;background:#e8304f;padding:3px 8px;border-radius:999px}
+  .mygift.spec.deja::after{content:"♥ Unique"}
 
-  @media (max-height:560px){.pcard{width:min(130px,34vh)}.rar{margin-top:10px}.pname{font-size:24px;margin-top:6px}.prize .btn{margin-top:12px}.lot-t{margin-bottom:8px}.prays{top:70px}}
+  @media (max-height:560px){.pcard{width:min(130px,34vh)}.rar{margin-top:10px}.pname{font-size:24px;margin-top:6px}.pacts{margin-top:12px}.lot-t{margin-bottom:8px}.prays{top:70px}}
   .privacy{margin:10px 0 0;font:italic 12px Fraunces,serif;color:#8a7766;text-align:center}
   .mygift{display:flex;align-items:center;gap:12px;margin:16px auto 0;padding:10px 14px;border:2px dashed var(--rc,#c8102e);border-radius:14px;text-align:left;max-width:360px}
   .mygift .ico{flex:none;width:44px;height:44px;color:var(--rc)}
@@ -727,8 +737,9 @@
   <h2 id="cardTitle">Joyeux Noël <span class="hand" id="cardName"></span></h2>
   <p>Que cette nuit de Noël t'apporte de la chaleur, des rires et de beaux moments avec ceux que tu aimes.</p>
   <p>Que la paix et la joie remplissent ta maison, aujourd'hui et pour longtemps.</p>
-  <div class="mygift" id="mygift"><span class="ico" id="mgIco"></span><div><small>Ton cadeau du Père Noël</small><b id="mgName"></b></div></div>
-  <p class="joke">Cadeau pour rire, mais les vœux, eux, sont sincères.</p>
+  <p class="perso hand" id="perso"></p>
+  <div class="mygift" id="mygift"><span class="ico" id="mgIco"></span><div><small id="mgFrom">Ton cadeau du Père Noël</small><b id="mgName"></b></div></div>
+  <p class="joke" id="joke">Cadeau pour rire, mais les vœux, eux, sont sincères.</p>
   <p class="sig">Avec toute mon affection <span class="heart-beat">♥</span><span class="hand">Herwin <span class="flag" aria-label="Gabon"></span></span></p>
   <div class="acts">
     <a class="btn green" id="share" target="_blank" rel="noopener">
@@ -752,8 +763,11 @@
     <div class="pcard" id="pIco"></div>
     <span class="rar" id="pRar"></span>
     <p class="pname" id="pName"></p>
-    <p class="pnote">Cadeau pour rire, mais les vœux, eux, sont sincères.</p>
-    <button class="btn" id="toCard" type="button">Voir ma carte de vœux</button>
+    <p class="pnote" id="pNote">Cadeau pour rire, mais les vœux, eux, sont sincères.</p>
+    <div class="pacts">
+      <button class="btn green" id="pShare" type="button"><svg class="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Partager mon cadeau</button>
+      <button class="btn" id="toCard" type="button">Voir ma carte</button>
+    </div>
   </div>
 </div>
 
@@ -1209,6 +1223,8 @@ const url = location.origin + location.pathname;
 const T = (ms, fn) => setTimeout(fn, ms);
 function reveal(n) {
   NAME = n; state = "reveal";
+  SP = specialFor(n);
+  if (SP) GIFT = { n: SP.n, i: SP.i, r: "spec", sp: SP };
   document.title = `Joyeux Noël, ${n} !`;
   $("who").textContent = n; $("cardName").textContent = n + " !";
   $("jn").innerHTML = [..."Joyeux Noël"].map((c, i) => c === " " ? " " : `<span style="animation-delay:${i * 60}ms">${c}</span>`).join("");
@@ -1218,7 +1234,8 @@ function reveal(n) {
 function santaShow() {
   const sc = $("scene"), bub = $("bubble"), pr = $("present");
   sc.classList.remove("up", "talk", "grumpy");
-  if (GIFT) return santaDeja(); bub.classList.remove("in"); pr.classList.remove("in", "ready", "opened");
+  if (SP) { let vu = false; try { vu = localStorage.getItem("noel-special") === SP.n; } catch (e) {} if (vu) return santaRevoir(); }
+  else if (GIFT) return santaDeja(); bub.classList.remove("in"); pr.classList.remove("in", "ready", "opened");
   T(700, () => { sc.classList.add("up"); sfx.bells(1); snowFrom($("santa"), 30); });
   T(1600, () => { bub.textContent = "Oh oh oh !"; bub.classList.add("in"); sc.classList.add("talk"); replay(sc, "laugh", 1400); sfx.hoho(); });
   T(3000, () => { sc.classList.remove("talk"); $("title").classList.add("in"); });
@@ -1227,10 +1244,29 @@ function santaShow() {
     replay(sc, "wink", 700); sc.classList.add("talk");
     { const r = bub.getBoundingClientRect(); heartBurst(r.left + r.width / 2, r.top + r.height / 2, 8); } voice.say(`Mbolo ${NAME} ! Joyeux Noël !`);
   });
-  T(6600, () => { bub.textContent = "J'ai un cadeau pour toi…"; voice.say("J'ai un cadeau pour toi."); });
+  T(6600, () => {
+    const t = SP ? SP.santa : "J'ai un cadeau pour toi…"; bub.textContent = t; voice.say(t);
+    if (SP) { const r = bub.getBoundingClientRect(); heartBurst(r.left + r.width / 2, r.top, 10); }
+  });
   T(8300, () => { sc.classList.remove("talk"); pr.classList.add("in"); sfx.ding(1319); });
   T(9000, () => { pr.classList.add("ready"); });
 }
+/* Un proche de Herwin revient : le Père Noël l'accueille avec tendresse */
+function santaRevoir() {
+  const sc = $("scene"), bub = $("bubble"), pr = $("present");
+  bub.classList.remove("in"); pr.classList.remove("in", "ready", "opened");
+  T(700, () => { sc.classList.add("up"); sfx.bells(1); snowFrom($("santa"), 20); });
+  T(1600, () => { bub.textContent = "Oh oh oh !"; bub.classList.add("in"); sc.classList.add("talk"); replay(sc, "laugh", 1400); sfx.hoho(); });
+  T(3000, () => { sc.classList.remove("talk"); $("title").classList.add("in"); });
+  T(3600, () => {
+    $("who").classList.add("in"); bub.innerHTML = ""; bub.append("Te revoilà, "); const e = document.createElement("em"); e.textContent = NAME; bub.append(e, " !");
+    sc.classList.add("talk"); replay(sc, "wink", 700); voice.say(`Te revoilà, ${NAME} !`);
+    const r = bub.getBoundingClientRect(); heartBurst(r.left + r.width / 2, r.top + r.height / 2, 8);
+  });
+  T(6000, () => { bub.textContent = "Ton cadeau spécial est toujours là. Il est à vie, souviens-toi !"; voice.say("Ton cadeau spécial est toujours là. Il est à vie, souviens-toi !"); });
+  T(10500, () => { sc.classList.remove("talk"); fillCard(true); });
+}
+
 /* La personne revient alors qu'elle a déjà eu son cadeau : le Père Noël n'est pas dupe */
 function santaDeja() {
   const sc = $("scene"), bub = $("bubble"), pr = $("present");
@@ -1253,10 +1289,13 @@ function santaDeja() {
 function fillCard(deja) {
   const R = RAR[GIFT.r];
   $("mygift").style.setProperty("--rc", R.c); $("mgIco").innerHTML = icon(GIFT.i); $("mgName").textContent = GIFT.n;
-  $("mygift").classList.toggle("deja", !!deja);
-  $("share").href = "https://wa.me/?text=" + encodeURIComponent(`Le Père Noël m'a offert ${lower(GIFT.n)} 😄🎁 Et toi, qu'est-ce qu'il t'a laissé ? Ouvre ton cadeau ici : ${url}`);
+  $("mygift").classList.toggle("deja", !!deja); $("mygift").classList.toggle("spec", !!SP);
+  $("mgFrom").textContent = SP ? "Cadeau spécial de Herwin" : "Ton cadeau du Père Noël";
+  $("joke").style.display = SP ? "none" : ""; $("perso").textContent = SP ? SP.perso : "";
+  $("card").classList.toggle("special", !!SP);
+  $("share").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
   T(300, () => { $("card").classList.add("in"); document.body.classList.add("card-open"); });
-  if (!deja) T(900, () => heartBurst(W / 2, H * .35, 12));
+  if (!deja || SP) T(900, () => heartBurst(W / 2, H * .35, SP ? 16 : 12));
 }
 $("present").addEventListener("click", () => {
   const pr = $("present"); if (!pr.classList.contains("in") || pr.classList.contains("opened")) return;
@@ -1281,6 +1320,7 @@ const IC = {
   money: '<rect x="3" y="12" width="34" height="21" rx="2"/><path d="M9 37 h34 V18"/><circle cx="20" cy="22.5" r="5"/><path d="M8 17 v.1 M32 28 v.1"/>',
   plane: '<path d="M5 27 l13-2 9-15 h5 l-4 14 10-1 4-5 h3 l-2 8 2 8 h-3 l-4-5-10-1 4 14 h-5 l-9-15-13-2Z"/>',
   beach: '<path d="M3 41 q6-4 12 0 t12 0 t12 0 t6 0"/><path d="M19 38 q2-12-2-22"/><path d="M17 16 q-8-4-13 2 M17 16 q-2-8-9-9 M17 16 q6-7 14-4 M17 16 q9 0 12 8"/><circle cx="39" cy="10" r="5"/>',
+  crown: '<path d="M6 36 L4 14 l11 9 9-14 9 14 11-9-2 22Z"/><path d="M6 41 h36"/><path d="M24 29 c-3-2-5-3.5-5-5.5a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 2-2 3.5-5 5.5Z" fill="currentColor"/>',
   laptop: '<rect x="9" y="10" width="30" height="20" rx="2"/><path d="M3 36 h42 l-3-6 H6Z"/><path d="M15 24 l5-5 4 3 6-6"/>',
   kb: '<rect x="3" y="22" width="30" height="16" rx="3"/><path d="M8 28 h2 M14 28 h2 M20 28 h2 M26 28 h2 M10 33 h16"/><rect x="36" y="20" width="9" height="15" rx="4.5"/><path d="M40.5 20 v5 M33 18 q2-8 7.5-2"/>',
   screen: '<path d="M4 12 q20-6 40 0 v18 q-20 6-40 0Z"/><path d="M24 34 v6 M16 42 h16"/>',
@@ -1295,7 +1335,7 @@ const IC = {
   spark: '<path d="M24 4 l4 14 14 6-14 6-4 14-4-14-14-6 14-6Z"/><path d="M39 6 v6 M36 9 h6"/>'
 };
 const icon = k => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-const RAR = { leg: { l: "Cadeau légendaire", c: "#f1c04f", w: 12 }, epi: { l: "Cadeau épique", c: "#b483ff", w: 30 },
+const RAR = { spec: { l: "Cadeau spécial de Herwin", c: "#f1c04f", w: 0 }, leg: { l: "Cadeau légendaire", c: "#f1c04f", w: 12 }, epi: { l: "Cadeau épique", c: "#b483ff", w: 30 },
               rare: { l: "Cadeau rare", c: "#4fb0ff", w: 28 }, coeur: { l: "Cadeau du cœur", c: "#ff5c7a", w: 30 } };
 const GIFTS = [
   ["Une Lamborghini", "car", "leg"], ["Un Range Rover tout neuf", "car", "leg"], ["1 million de FCFA", "money", "leg"],
@@ -1314,6 +1354,42 @@ function pickGift() {
   for (const [key, v] of Object.entries(RAR)) { if (k < v.w) { r = key; break; } k -= v.w; }
   const pool = GIFTS.filter(g => g.r === r); return pool[(Math.random() * pool.length) | 0];
 }
+/* Cadeaux spéciaux, réservés à certains prénoms (proches de Herwin) */
+const SPECIAL = [
+  { names: ["davila", "armaelle", "armael", "armelle", "ezekiel", "ezechiel"], i: "crown", c: "#e8304f",
+    n: "Moi, le meilleur grand frère de tous les temps. À vie.", short: "le meilleur grand frère de tous les temps, à vie",
+    santa: "Attends… Herwin m'a confié un cadeau très spécial, rien que pour toi.",
+    voix: n => `Félicitations ${n} ! Ton cadeau, c'est ton grand frère Herwin. Le meilleur grand frère de tous les temps, et c'est pour la vie !`,
+    note: "Un cadeau unique, impossible à gagner pour les autres. Il ne s'use pas et ne se rend pas.",
+    perso: "Et n'oublie jamais : ton grand frère sera toujours là pour toi. Toujours." },
+  { names: ["yougaleme", "sandrine"], i: "heart", c: "#e8304f",
+    n: "La santé, l'argent et le bonheur, pour toujours", short: "la santé, l'argent et le bonheur, pour toujours",
+    santa: "Pour toi, Herwin m'a confié un cadeau très précieux…",
+    voix: n => `${n}, ton fils Herwin t'offre la santé, l'argent et le bonheur, pour toujours. Il t'aime très fort.`,
+    note: "Un cadeau spécial de Herwin, avec tout son amour.",
+    perso: "Merci pour tout ce que tu fais pour nous. Je t'aime, maman." },
+  { names: ["david", "arnaud", "arno"], i: "plane", c: "#f1c04f",
+    n: "La santé à vie et de beaux voyages autour du monde", short: "la santé à vie et de beaux voyages autour du monde",
+    santa: "Pour vous, Herwin m'a confié un cadeau tout particulier…",
+    voix: n => `${n}, Herwin vous offre la santé à vie, et de beaux voyages autour du monde. Joyeux Noël !`,
+    note: "Un cadeau spécial de Herwin, avec tout son respect et sa gratitude.",
+    perso: "Merci pour votre confiance et pour cette belle année. Joyeux Noël, boss !" }
+];
+const norm = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function specialFor(name) {
+  const words = norm(name).split(" ").filter(Boolean);
+  for (const sp of SPECIAL) for (const w of words) for (const k of sp.names)
+    if (w === k || (k.length >= 6 && w.length >= 5 && lev(w, k) <= 1)) return sp;
+  return null;
+}
+let SP = null;
 let GIFT = null;
 try { const g = JSON.parse(localStorage.getItem("noel-cadeau") || "null"); GIFT = GIFTS.find(x => g && x.n === g) || null; } catch (e) {}
 /* ---------- Cœurs animés (discrets) ---------- */
@@ -1339,8 +1415,36 @@ function heartBurst(x, y, n = 10) {
 
 /* Prévenir Herwin (notification ntfy, une seule fois par personne) */
 const SUIVI = "herwin-noel-490c9791204a206e";
-function signaler(g) {
-  try { if (localStorage.getItem("noel-signale")) return; } catch (e) {}
+function showPrize() {
+  const R = RAR[GIFT.r], lot = $("lot");
+  lot.style.setProperty("--rc", R.c);
+  $("pIco").innerHTML = icon(GIFT.i); $("pRar").textContent = R.l; $("pName").textContent = GIFT.n;
+  $("pNote").textContent = SP ? SP.note : "Cadeau pour rire, mais les vœux, eux, sont sincères.";
+  lot.classList.toggle("special", !!SP); lot.classList.add("in", "done");
+}
+function openSpecial() {
+  try { localStorage.setItem("noel-special", SP.n); } catch (e) {}
+  sfx.musicLevel(.25, .4); showPrize();
+  sfx.win(true); burst(W / 2, H * .42, 220); heartBurst(W / 2, H * .3, 14);
+  T(700, () => heartBurst(W * .25, H * .5, 8)); T(1000, () => heartBurst(W * .75, H * .5, 8));
+  signaler(GIFT, true);
+  T(600, () => voice.say(SP.voix(NAME)));
+}
+function shareText() {
+  return SP ? `Pour Noël, Herwin m'a fait un cadeau spécial : ${SP.short} ❤️🎁 Et toi, qu'est-ce que le Père Noël t'a laissé ? Ouvre ton cadeau ici : ${url}`
+            : `Le Père Noël m'a offert ${lower(GIFT.n)} 😄🎁 Et toi, qu'est-ce qu'il t'a laissé ? Ouvre ton cadeau ici : ${url}`;
+}
+function shareGift(e) {
+  if (!GIFT) return;
+  const text = shareText();
+  if (navigator.share) { e && e.preventDefault(); navigator.share({ text }).catch(() => {}); return; }
+  if (e && e.currentTarget.tagName === "A") { e.currentTarget.href = "https://wa.me/?text=" + encodeURIComponent(text); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+$("pShare").addEventListener("click", shareGift);
+$("share").addEventListener("click", shareGift);
+function signaler(g, force) {
+  try { if (!force && localStorage.getItem("noel-signale")) return; } catch (e) {}
   fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({
     topic: SUIVI, title: "🎁 Cadeau ouvert", tags: ["christmas_tree"],
     message: `${NAME} a ouvert son cadeau : ${g.n}`
@@ -1350,6 +1454,7 @@ const lower = n => /^[A-ZÀ-Ý][a-zà-ÿ']/.test(n) ? n.charAt(0).toLowerCase() 
 function itemHTML(g) { return `<div class="it" style="--rc:${RAR[g.r].c}">${icon(g.i)}<span>${g.n.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></div>`; }
 
 function openLot() {
+  if (SP) return openSpecial();
   if (!GIFT) { GIFT = pickGift(); try { localStorage.setItem("noel-cadeau", JSON.stringify(GIFT.n)); } catch (e) {} }
   const lot = $("lot"), strip = $("strip"), N = 34, STEP = 116;
   const items = Array.from({ length: N + 5 }, (_, i) => i === N ? GIFT : GIFTS[(Math.random() * GIFTS.length) | 0]);
@@ -1366,10 +1471,7 @@ function openLot() {
     requestAnimationFrame(ticks);
   })();
   anim.onfinish = () => setTimeout(() => {
-    const R = RAR[GIFT.r];
-    lot.style.setProperty("--rc", R.c);
-    $("pIco").innerHTML = icon(GIFT.i); $("pRar").textContent = R.l; $("pName").textContent = GIFT.n;
-    lot.classList.add("done");
+    showPrize();
     sfx.win(GIFT.r === "leg"); burst(W / 2, H * .42, GIFT.r === "leg" ? 260 : 170);
     if (GIFT.r === "leg") T(500, () => burst(W * .25, H * .5, 120)), T(800, () => burst(W * .75, H * .5, 120));
     signaler(GIFT);
