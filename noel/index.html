@@ -441,6 +441,20 @@
     .title h1{font-size:clamp(34px,10vw,60px)}
     .name{font-size:clamp(44px,12vw,80px)}
   }
+  /* Paysage sur téléphone : titre à gauche, Père Noël à droite */
+  @media (max-height:500px) and (orientation:landscape){
+    #reveal{flex-direction:row;align-items:flex-end;justify-content:center;gap:2vw;padding:52px 3vw 0}
+    #reveal .title{flex:1;align-self:center;max-width:46vw}
+    #reveal .title h1{font-size:clamp(30px,6vw,46px)}
+    #reveal .name{font-size:clamp(36px,7vw,56px)}
+    #reveal .scene{width:min(48vw,112vh);margin-top:0}
+    .bubble{font-size:16px;max-width:52%;top:-6%}
+  }
+  /* Petits téléphones : l'indication musique ne touche pas le bouton son */
+  @media (max-width:400px){
+    .music-hint{left:14px;right:68px;transform:none;justify-content:center;font-size:12px;padding:9px 10px;animation-name:hintPulse2}
+  }
+  @keyframes hintPulse2{50%{transform:translateY(-4px)}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
   }
