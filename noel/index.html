@@ -1267,6 +1267,7 @@ function santaShow() {
 }
 /* Un proche de Herwin revient : le Père Noël l'accueille avec tendresse */
 function santaRevoir() {
+  signaler(GIFT, false, true);
   const sc = $("scene"), bub = $("bubble"), pr = $("present");
   bub.classList.remove("in"); pr.classList.remove("in", "ready", "opened");
   T(700, () => { sc.classList.add("up"); sfx.bells(1); snowFrom($("santa"), 20); });
@@ -1283,6 +1284,7 @@ function santaRevoir() {
 
 /* La personne revient alors qu'elle a déjà eu son cadeau : le Père Noël n'est pas dupe */
 function santaDeja() {
+  signaler(GIFT, false, true);
   const sc = $("scene"), bub = $("bubble"), pr = $("present");
   bub.classList.remove("in"); pr.classList.remove("in", "ready", "opened");
   const say = (t, v) => { bub.textContent = t; sc.classList.add("talk"); voice.say(v || t, null, .32); };
@@ -1427,8 +1429,8 @@ function heartBurst(x, y, n = 10) {
   for (let i = 0; i < n; i++) { const a = rand(0, 6.28), d = rand(60, 150); heart({ pop: true, x: x - 9, y: y - 9, dx: Math.cos(a) * d, dy: Math.sin(a) * d - 60, size: rand(12, 20), o: .9 }); }
 }
 
-/* Prévenir Herwin (notification ntfy, une seule fois par personne) */
-const SUIVI = "herwin-noel-490c9791204a206e";
+/* Prévenir Herwin (tableau Google Sheets + e-mail, une seule fois par personne) */
+const SCRIPT_URL = "";
 function showPrize() {
   const R = RAR[GIFT.r], lot = $("lot");
   lot.style.setProperty("--rc", R.c);
@@ -1457,12 +1459,12 @@ function shareGift(e) {
 }
 $("pShare").addEventListener("click", shareGift);
 $("share").addEventListener("click", shareGift);
-function signaler(g, force) {
+function signaler(g, force, retour) {
+  if (!SCRIPT_URL) return;
   try { if (!force && localStorage.getItem("noel-signale")) return; } catch (e) {}
-  fetch("https://ntfy.sh/", { method: "POST", body: JSON.stringify({
-    topic: SUIVI, title: "🎁 Cadeau ouvert", tags: ["christmas_tree"],
-    message: `${NAME} a ouvert son cadeau : ${g.n}`
-  }) }).then(r => { if (r.ok) try { localStorage.setItem("noel-signale", "1"); } catch (e) {} }).catch(() => {});
+  fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ nom: NAME, cadeau: g.n, retour: !!retour }) })
+    .then(() => { try { localStorage.setItem("noel-signale", "1"); } catch (e) {} }).catch(() => {});
 }
 const lower = n => /^[A-ZÀ-Ý][a-zà-ÿ']/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
 function itemHTML(g) { return `<div class="it" style="--rc:${RAR[g.r].c}">${icon(g.i)}<span>${g.n.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></div>`; }

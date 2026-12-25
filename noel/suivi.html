@@ -38,44 +38,36 @@
   <ul id="list"></ul>
   <p class="empty" id="empty">Personne pour l'instant… La page s'ouvre à minuit 🎅</p>
   <p style="text-align:center;margin-top:14px"><button id="refresh">Actualiser</button></p>
-  <div class="tip">
-    <b>Astuce :</b> le service garde les ouvertures 12 heures. Cette page les mémoire sur ton téléphone dès que tu l'ouvres : passe la voir de temps en temps.<br>
-    Pour recevoir <b>une notification à chaque cadeau ouvert</b> : installe l'appli gratuite <b>ntfy</b>, touche « + » et abonne-toi au sujet<br><b style="user-select:all">herwin-noel-490c9791204a206e</b>
+  <div class="tip" id="tip">
+    Ouvre cette page avec <b>ton lien personnel</b> (celui qui finit par <b>#cle=…</b>) pour voir la liste. Chaque ouverture est aussi notée dans ton tableau Google Sheets, et tu reçois un e-mail.
   </div>
 </div>
 <script>
-const TOPIC = "herwin-noel-490c9791204a206e", KEY = "suivi-noel";
-let seen = {};
-try { seen = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-const fmt = t => new Date(t * 1000).toLocaleString("fr-FR", { timeZone: "Africa/Libreville", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-function render() {
-  const items = Object.values(seen).sort((a, b) => b.t - a.t), ul = document.getElementById("list");
-  ul.innerHTML = "";
+const SCRIPT_URL = "";
+const cle = (/cle=([^&]+)/.exec(location.hash + "&" + location.search) || [])[1] || "";
+const fmt = t => new Date(t).toLocaleString("fr-FR", { timeZone: "Africa/Libreville", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function render(items) {
+  const ul = document.getElementById("list"); ul.innerHTML = "";
+  items.sort((a, b) => new Date(b.t) - new Date(a.t));
   for (const it of items) {
-    const m = /^(.*) a ouvert son cadeau : (.*)$/.exec(it.m) || [, it.m, ""];
     const li = document.createElement("li");
     li.innerHTML = '<div><div class="n"></div><div class="g"></div></div><time></time>';
-    li.querySelector(".n").textContent = m[1]; li.querySelector(".g").textContent = m[2]; li.querySelector("time").textContent = fmt(it.t);
+    li.querySelector(".n").textContent = it.nom + (it.retour ? " (revenu)" : "");
+    li.querySelector(".g").textContent = it.cadeau; li.querySelector("time").textContent = fmt(it.t);
     ul.append(li);
   }
   document.getElementById("nb").textContent = items.length;
-  document.getElementById("last").textContent = items[0] ? (/^(.*) a ouvert/.exec(items[0].m) || [, "?"])[1] : "–";
+  document.getElementById("last").textContent = items[0] ? items[0].nom : "–";
   document.getElementById("empty").style.display = items.length ? "none" : "";
 }
 async function load() {
-  try {
-    const r = await fetch(`https://ntfy.sh/${TOPIC}/json?poll=1&since=all`);
-    for (const line of (await r.text()).split("\n")) {
-      if (!line.trim()) continue;
-      const e = JSON.parse(line);
-      if (e.event === "message") seen[e.id] = { t: e.time, m: e.message };
-    }
-    localStorage.setItem(KEY, JSON.stringify(seen));
-  } catch (e) {}
-  render();
+  if (!SCRIPT_URL || !cle) { document.getElementById("empty").textContent = "Ouvre cette page avec ton lien personnel 🔑"; return; }
+  try { const r = await fetch(`${SCRIPT_URL}?cle=${encodeURIComponent(cle)}`); render(await r.json()); }
+  catch (e) { document.getElementById("empty").textContent = "Impossible de charger la liste pour l'instant. Réessaie."; }
 }
 document.getElementById("refresh").onclick = load;
-render(); load(); setInterval(load, 30000);
+document.getElementById("empty").textContent = "Personne pour l'instant… 🎅";
+load(); setInterval(load, 30000);
 </script>
 </body>
 </html>
